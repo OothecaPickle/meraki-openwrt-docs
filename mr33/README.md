@@ -116,3 +116,11 @@ ubirmvol -N part.safe /dev/ubi0
 The new U-Boot build uses the space character `" "` (without quotes) to interrupt boot.
 
 It also supports networking (e.g. `tftpboot`).
+
+## Notes
+
+```
+dumpimage -T flat_dt -p 0 -o u-boot.itb.gz u-boot.itb && gzip -cd u-boot.itb.gz > u-boot.itb.bin && rm u-boot.itb.gz
+objcopy -O binary --only-section=.data u-boot.elf u-boot.elf.bin
+diff u-boot.itb.bin u-boot.elf.bin
+```
