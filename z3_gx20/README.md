@@ -157,6 +157,16 @@ It also supports networking (e.g. `tftpboot`) via the WAN port.
 
 ## Notes
 
+From bootlog:  
+```
+NAND:  ONFI device found
+ID = 1d80f101
+Vendor = 1
+Device = f1
+```
+
+[S34ML01G200TFI00 datasheet (page 26)](https://www.skyhighmemory.com/download/ONFI_S34ML01G2_02_04_Page_2KB_002_00499.pdf)
+
 ```
 gunzip -k u-boot.bin.gz
 
