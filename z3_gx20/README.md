@@ -154,3 +154,21 @@ expands to all remaining capacity.
 The new U-Boot build uses the space character `" "` (without quotes) to interrupt boot.
 
 It also supports networking (e.g. `tftpboot`) via the WAN port.
+
+## Notes
+
+```
+gunzip -k u-boot.bin.gz
+
+sudo modprobe nandsim id_bytes=0x01,0xf1,0x80,0x1d
+
+sudo flash_erase /dev/mtd0 0 0
+sudo nandwrite /dev/mtd0 -n -o u-boot.bin
+sudo nanddump /dev/mtd0 -f u-boot.signed.elf -n -l 0x200000
+
+sudo flash_erase /dev/mtd0 0 0
+sudo nandwrite /dev/mtd0 -o u-boot.bin
+sudo nanddump /dev/mtd0 -f u-boot.signed.2.elf -l 0x200000
+
+diff u-boot.signed.elf u-boot.signed.2.elf
+```
