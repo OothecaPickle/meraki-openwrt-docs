@@ -167,6 +167,7 @@ Device = f1
 
 [S34ML01G200TFI00 datasheet (page 26)](https://www.skyhighmemory.com/download/ONFI_S34ML01G2_02_04_Page_2KB_002_00499.pdf)
 
+### extract fuzzy-cricket signed U-Boot  
 ```
 gunzip -k u-boot.bin.gz
 
@@ -183,6 +184,7 @@ sudo nanddump /dev/mtd0 -f u-boot.signed.2.elf -l 0x200000
 diff u-boot.signed.elf u-boot.signed.2.elf
 ```
 
+### extract U-Boot DEVEL  
 https://github.com/tc-monkeytropolis/qcom_nand_extract  
 https://github.com/nlitsme/ubidump  
 ```
