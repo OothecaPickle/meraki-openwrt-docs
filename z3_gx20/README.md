@@ -181,6 +181,8 @@ sudo flash_erase /dev/mtd0 0 0
 sudo nandwrite /dev/mtd0 -o u-boot.bin
 sudo nanddump /dev/mtd0 -f u-boot.signed.2.elf -l 0x200000
 
+rm u-boot.bin
+
 diff u-boot.signed.elf u-boot.signed.2.elf
 ```
 
@@ -188,19 +190,19 @@ diff u-boot.signed.elf u-boot.signed.2.elf
 https://github.com/tc-monkeytropolis/qcom_nand_extract  
 https://github.com/nlitsme/ubidump  
 ```
-dumpimage -T flat_dt -p 0 -o u-boot.itb.gz u-boot.itb && gzip -cd u-boot.itb.gz > u-boot.itb.bin && rm u-boot.itb.gz
+dumpimage -T flat_dt -p 0 -o u-boot.itb.gz u-boot.itb && gzip -cd u-boot.itb.gz > u-boot.bin && rm u-boot.itb.gz
 
 gunzip -k ubi.bin.gz
 
 python qcom_nand_extract.py ubi.bin ubi.nooob.bin
 python ubidump.py --volume 0 --saveraw ubi.volume0.bin ubi.nooob.bin
 
-dumpimage -T flat_dt -p 0 -o ubi.volume0.gz ubi.volume0.bin && gzip -cd ubi.volume0.gz > u-boot.itb.2.bin
+dumpimage -T flat_dt -p 0 -o ubi.volume0.gz ubi.volume0.bin && gzip -cd ubi.volume0.gz > u-boot.2.bin
 
 rm ubi.volume0.gz
 rm ubi.volume0.bin
 rm ubi.nooob.bin
 rm ubi.bin
 
-diff u-boot.itb.bin u-boot.itb.2.bin
+diff u-boot.bin u-boot.2.bin
 ```
